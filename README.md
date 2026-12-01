@@ -1,5 +1,6 @@
 [![CI](https://github.com/infralayers/mv3-proxy-kit/actions/workflows/ci.yml/badge.svg)](https://github.com/infralayers/mv3-proxy-kit/actions/workflows/ci.yml)
 [![npm version](https://img.shields.io/npm/v/@infralayers/mv3-proxy-kit.svg)](https://www.npmjs.com/package/@infralayers/mv3-proxy-kit)
+[![Docs](https://img.shields.io/badge/Docs-infralayers.net-246cae.svg)](https://infralayers.net/products/mv3-proxy-kit/docs/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://github.com/infralayers/mv3-proxy-kit/blob/main/LICENSE)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.x-3178C6.svg)](https://www.typescriptlang.org/)
 
@@ -50,7 +51,7 @@ async function disableProxy() {
 }
 ```
 
-- **Full Module-by-Module Developer Guide:** [docs/GUIDE.md](https://github.com/infralayers/mv3-proxy-kit/blob/main/docs/GUIDE.md)
+- **Full Module-by-Module Developer Guide:** [infralayers.net/products/mv3-proxy-kit/docs](https://infralayers.net/products/mv3-proxy-kit/docs/) ([Markdown source](https://github.com/infralayers/mv3-proxy-kit/blob/main/docs/GUIDE.md))
 - **Working Chrome & Firefox Reference Extension:** [packages/example-extension](https://github.com/infralayers/mv3-proxy-kit/tree/main/packages/example-extension)
 
 ---
