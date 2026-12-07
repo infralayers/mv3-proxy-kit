@@ -2,12 +2,16 @@
   "name": "mv3-proxy-kit-monorepo",
   "private": true,
   "type": "module",
-  "workspaces": ["packages/*"],
+  "workspaces": [
+    "packages/*"
+  ],
   "scripts": {
-    "test": "vitest run",
+    "test": "vitest run --exclude '**/*.e2e.test.ts'",
+    "test:e2e": "npm run build --workspace=packages/core && npm run build --workspace=packages/example-extension && vitest run packages/core/test/testing/suspension.e2e.test.ts",
     "typecheck": "tsc --build"
   },
   "devDependencies": {
+    "puppeteer-core": "^26.0.0",
     "typescript": "^5.6.0",
     "vitest": "^2.1.0"
   }

@@ -1,6 +1,6 @@
 {
   "name": "@infralayers/mv3-proxy-kit",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Zero-dependency TypeScript toolkit for reliable Manifest V3 (MV3) Chrome & Firefox extensions — cross-browser proxy/VPN routing & auth, suspension-safe state, and typed messaging",
   "type": "module",
   "main": "dist/index.js",
@@ -21,6 +21,10 @@
     "./proxy": {
       "types": "./dist/proxy.d.ts",
       "import": "./dist/proxy.js"
+    },
+    "./testing": {
+      "types": "./dist/testing/index.d.ts",
+      "import": "./dist/testing/index.js"
     }
   },
   "license": "MIT",
