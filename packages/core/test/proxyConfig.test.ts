@@ -164,11 +164,19 @@ describe("setProxyConfig", () => {
   describe("ProxyManager error handling", () => {
     it("throws on invalid proxy mode", async () => {
       mockChrome();
-      const set = vi.fn();
-      const manager = new ProxyManager({ proxy: { settings: { set } } } as unknown as BrowserAPI);
-      await expect(manager.setConfig({ mode: "unknown" } as unknown as ProxyConfig)).rejects.toThrow(
-        "Invalid proxy mode provided: unknown"
-      );
+      const errorSpy = vi.spyOn(console, "error").mockImplementation(() => {});
+      try {
+        const set = vi.fn();
+        const manager = new ProxyManager(
+          { proxy: { settings: { set } } } as unknown as BrowserAPI
+        );
+        await expect(
+          manager.setConfig({ mode: "unknown" } as unknown as ProxyConfig)
+        ).rejects.toThrow("Invalid proxy mode provided: unknown");
+        expect(errorSpy).toHaveBeenCalledTimes(1);
+      } finally {
+        errorSpy.mockRestore();
+      }
     });
   });
 });

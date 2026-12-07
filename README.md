@@ -51,7 +51,7 @@ async function disableProxy() {
 }
 ```
 
-- **Full Module-by-Module Developer Guide:** [infralayers.net/products/mv3-proxy-kit/docs](https://infralayers.net/products/mv3-proxy-kit/docs/) ([Markdown source](https://github.com/infralayers/mv3-proxy-kit/blob/main/docs/GUIDE.md))
+- **Full Module-by-Module Developer Guide:** [infralayers.net/products/mv3-proxy-kit/docs](https://infralayers.net/products/mv3-proxy-kit/docs/)
 - **Working Chrome & Firefox Reference Extension:** [packages/example-extension](https://github.com/infralayers/mv3-proxy-kit/tree/main/packages/example-extension)
 
 ---
@@ -64,6 +64,7 @@ Building a non-proxy Chrome/Firefox extension? Import only the generic MV3 primi
 import { createPersistedState } from "@infralayers/mv3-proxy-kit/state";
 import { createChannel } from "@infralayers/mv3-proxy-kit/messaging";
 import { setProxyConfig, registerProxyAuth } from "@infralayers/mv3-proxy-kit/proxy";
+import { simulateSuspension, waitForWorkerRestart, assertStatePersistence } from "@infralayers/mv3-proxy-kit/testing";
 ```
 
 ---
@@ -76,7 +77,36 @@ import { setProxyConfig, registerProxyAuth } from "@infralayers/mv3-proxy-kit/pr
 | **`registerProxyAuth`** | `/proxy` | Reliable per-request `webRequest.onAuthRequired` handler supporting Chrome MV3 (`webRequestAuthProvider` + `asyncBlocking`) and Firefox MV3 (`webRequestBlocking` + Promise return). |
 | **`createPersistedState`** | `/state` | MV3 service-worker state wrapper backed by `chrome.storage.session` (with `local` fallback) featuring lazy auto-hydration on first read, deduplicated reads, and race-condition protection. |
 | **`createChannel`** | `/messaging` | Lightweight, typed messaging channel for background ↔ popup ↔ content-script communication. |
+| **`simulateSuspension` / `waitForWorkerRestart` / `assertStatePersistence` / `assertWakeUpResponse` / `assertAlarmPersisted` / `auditServiceWorkerFile`** | `/testing` | Zero-dependency Puppeteer/CDP test helpers & static MV3 analyzer covering all 3 suspension failure modes: in-memory state loss, deferred `addListener()` wake-up drops, and ephemeral `setTimeout`/`setInterval` timers. |
 | **`getBrowserAPI`** | `.` | Cross-browser WebExtension API resolver (`chrome` / `browser`) with strict Firefox detection. |
+
+### Testing MV3 Service Worker Suspension & Static Audit (`/testing`)
+
+```ts
+import {
+  simulateSuspension,
+  waitForWorkerRestart,
+  assertStatePersistence,
+  auditServiceWorkerFile,
+} from "@infralayers/mv3-proxy-kit/testing";
+
+async function verifySuspensionSurvival(browser: any, worker: any, extensionId: string) {
+  await simulateSuspension(worker, { browser });
+  // Trigger a wake-up event (e.g., open popup or send message), then attach to the fresh worker:
+  const restartedWorker = await waitForWorkerRestart(browser, extensionId);
+  await assertStatePersistence(restartedWorker, "proxySettings", {
+    host: "127.0.0.1",
+    port: 8080,
+  });
+}
+
+async function auditBackgroundScript() {
+  const report = await auditServiceWorkerFile("src/background.ts");
+  if (!report.ok) {
+    throw new Error(report.errors.map((e) => `L${e.line}: ${e.message}`).join("\n"));
+  }
+}
+```
 
 ---
 
@@ -90,7 +120,7 @@ import { setProxyConfig, registerProxyAuth } from "@infralayers/mv3-proxy-kit/pr
 | **Direct (`direct` / `clearProxyConfig`)** | `mode: "direct"` | `proxyType: "none"` |
 | **Persisted State (`createPersistedState`)** | `chrome.storage.session` | `browser.storage.session` (fallback to `local`) |
 
-See the [full Developer Guide](https://github.com/infralayers/mv3-proxy-kit/blob/main/docs/GUIDE.md) for manifest permissions, Chrome/Firefox quirks, and complete API documentation.
+See the [full Developer Guide](https://infralayers.net/products/mv3-proxy-kit/docs/) for manifest permissions, Chrome/Firefox quirks, and complete API documentation.
 
 ---
 
