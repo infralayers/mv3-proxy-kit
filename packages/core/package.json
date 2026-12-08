@@ -1,7 +1,7 @@
 {
   "name": "@infralayers/mv3-proxy-kit",
-  "version": "0.2.0",
-  "description": "Zero-dependency TypeScript toolkit for reliable Manifest V3 (MV3) Chrome & Firefox extensions — cross-browser proxy/VPN routing & auth, suspension-safe state, and typed messaging",
+  "version": "0.2.1",
+  "description": "Zero-dependency TypeScript toolkit for Chrome & Firefox Manifest V3 (MV3) extensions — cross-browser proxy routing & auth, suspension-safe state, typed messaging, and MV3 service worker suspension testing & static CI audit",
   "type": "module",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
@@ -51,6 +51,10 @@
     "pac",
     "socks5",
     "service-worker",
+    "service-worker-suspension",
+    "mv3-testing",
+    "puppeteer",
+    "static-analysis",
     "typescript"
   ],
   "engines": {
